@@ -1,0 +1,15 @@
+**
+!frontend/
+!frontend/**
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+**/node_modules
+**/dist
+**/target
+**/.env*
+**/.idea
+**/.vscode
+**/*.log
+**/application-local.properties

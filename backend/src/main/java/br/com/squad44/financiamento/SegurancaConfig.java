@@ -1,6 +1,7 @@
 package br.com.squad44.financiamento;
 
 import org.springframework.context.annotation.*;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,7 +27,10 @@ public class SegurancaConfig {
         .csrf(c -> c.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
         .authorizeHttpRequests(
             a ->
-                a.requestMatchers(
+                a.requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**",
+                        "/favicon.svg", "/hero-bradesco.jpg", "/icons.svg")
+                    .permitAll()
+                    .requestMatchers(
                         "/api/auth/csrf", "/api/auth/cadastro", "/api/auth/login", "/error")
                     .permitAll()
                     .anyRequest()

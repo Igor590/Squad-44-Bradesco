@@ -323,6 +323,9 @@ export function App() {
                       <strong>Cadastro realizado com sucesso!</strong>
                     </div>
                   )}
+                  <p className="auth-alert" role="note">
+                    Demonstração acadêmica sem vínculo com o Bradesco. Use apenas dados fictícios e uma senha exclusiva para este teste.
+                  </p>
                   {publicTab === "login" ? (
                     <LoginForm
                       onSuccessLogin={handleLoginSuccess}

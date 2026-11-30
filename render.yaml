@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: squad44-financiamentos-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: deploy
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=55
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
